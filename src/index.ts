@@ -1,5 +1,6 @@
 /**
- * sparkfx - Premium micro-interactions for modern web applications
+ * sparkfx - Micro-interactions for modern web applications
+ * All effects are free and open source
  */
 
 // Core exports
@@ -85,7 +86,7 @@ import { highlight } from './effects/text/highlight'
 /**
  * Main spark object with all effects
  * @example
- * import { spark } from '@lynch/spark'
+ * import { spark } from 'sparkfx'
  * <button {...spark.bounce()}>Click me</button>
  */
 export const spark = {

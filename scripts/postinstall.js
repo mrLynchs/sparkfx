@@ -1,49 +1,46 @@
 #!/usr/bin/env node
 
 /**
- * sparkfx - Postinstall banner
- * Shows a welcome message when the package is installed
+ * sparkfx postinstall - Welcome message
+ * Uses native ANSI codes (no dependencies required)
  */
 
-const COLORS = {
-    reset: '\x1b[0m',
-    bright: '\x1b[1m',
-    dim: '\x1b[2m',
-    cyan: '\x1b[36m',
-    green: '\x1b[32m',
-    yellow: '\x1b[33m',
-    magenta: '\x1b[35m',
-    white: '\x1b[37m',
+const c = {
+  reset: '\x1b[0m',
+  bold: '\x1b[1m',
+  dim: '\x1b[2m',
+  cyan: '\x1b[36m',
+  green: '\x1b[32m',
+  yellow: '\x1b[33m',
+  magenta: '\x1b[35m',
 }
 
-const { cyan, green, yellow, magenta, white, bright, dim, reset } = COLORS
-
 const banner = `
-${cyan}${bright}
-    ███████╗██████╗  █████╗ ██████╗ ██╗  ██╗███████╗██╗  ██╗
-    ██╔════╝██╔══██╗██╔══██╗██╔══██╗██║ ██╔╝██╔════╝╚██╗██╔╝
-    ███████╗██████╔╝███████║██████╔╝█████╔╝ █████╗   ╚███╔╝ 
-    ╚════██║██╔═══╝ ██╔══██║██╔══██╗██╔═██╗ ██╔══╝   ██╔██╗ 
-    ███████║██║     ██║  ██║██║  ██║██║  ██╗██║     ██╔╝ ██╗
-    ╚══════╝╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝  ╚═╝
-${reset}
-${green}${bright}  ⚡ Premium micro-interactions for modern web apps${reset}
-${dim}  ─────────────────────────────────────────────────${reset}
+${c.cyan}${c.bold}
+  ███████╗██████╗  █████╗ ██████╗ ██╗  ██╗███████╗██╗  ██╗
+  ██╔════╝██╔══██╗██╔══██╗██╔══██╗██║ ██╔╝██╔════╝╚██╗██╔╝
+  ███████╗██████╔╝███████║██████╔╝█████╔╝ █████╗   ╚███╔╝ 
+  ╚════██║██╔═══╝ ██╔══██║██╔══██╗██╔═██╗ ██╔══╝   ██╔██╗ 
+  ███████║██║     ██║  ██║██║  ██║██║  ██╗██║     ██╔╝ ██╗
+  ╚══════╝╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝  ╚═╝
+${c.reset}
+${c.green}${c.bold}  ⚡ Premium micro-interactions v1.1.5${c.reset}
+${c.dim}  ─────────────────────────────────────────────${c.reset}
 
-${white}  ${bright}✓${reset} 32+ Premium Effects${dim} (bounce, glow, confetti...)${reset}
-${white}  ${bright}✓${reset} Zero Dependencies${dim} (pure TypeScript)${reset}
-${white}  ${bright}✓${reset} Framework Agnostic${dim} (React, Vue, Svelte, vanilla)${reset}
-${white}  ${bright}✓${reset} Fully Typed${dim} (complete IntelliSense)${reset}
-${white}  ${bright}✓${reset} Accessible${dim} (respects reduced-motion)${reset}
+  ${c.bold}✓${c.reset} 32+ Effects ${c.dim}(bounce, glow, confetti...)${c.reset}
+  ${c.bold}✓${c.reset} TypeScript   ${c.dim}(full IntelliSense)${c.reset}
+  ${c.bold}✓${c.reset} Any Framework ${c.dim}(React, Vue, Svelte, vanilla)${c.reset}
 
-${yellow}  Quick Start:${reset}
-${dim}  import { spark } from 'sparkfx'
-  const fx = spark.bounce()${reset}
+${c.yellow}  Quick Start:${c.reset}
+${c.dim}  import { spark } from 'sparkfx'
+  spark.bounce() // Free
+  spark.glow()   // Pro${c.reset}
 
-${magenta}  Docs:${reset} ${cyan}https://sparkfx.dev${reset}
-${magenta}  NPM:${reset}  ${cyan}https://npmjs.com/package/sparkfx${reset}
+${c.magenta}  Links:${c.reset}
+  ${c.cyan}npmjs.com/package/sparkfx${c.reset}
+  ${c.cyan}github.com/mrLynchs/sparkfx${c.reset}
 
-${dim}  Made with ❤️ by Lynch${reset}
+${c.dim}  Made with ❤️  by Lynch${c.reset}
 `
 
 console.log(banner)
