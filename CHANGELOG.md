@@ -9,12 +9,19 @@ All notable changes to this project will be documented in this file.
 - Removed unnecessary emoji formatting
 - Cleaner project structure
 
+### Security
+- Added `sanitizeColor()` function to prevent XSS through color injection
+- Added `validateNumber()`, `validateDuration()`, `validateIntensity()` for input bounds checking
+- Added `safeQuerySelector()` for SSR-safe DOM queries
+- Added `isBrowser()` helper for environment detection
+- Applied sanitization to `glow` effect
+
 ### Changed
 - Updated .gitignore for GitHub deployment
 - Website comments section removed from announcements page
 
 ---
-
+https://github.com/mrLynchs/sparkfx.git
 ## [1.1.2] - 2026-01-18
 
 ### Added

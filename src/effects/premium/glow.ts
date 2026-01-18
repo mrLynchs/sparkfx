@@ -4,7 +4,7 @@
  */
 
 import type { SparkGlowOptions, SparkResult } from '../../core/types'
-import { mergeOptions, shouldAnimate, applyIntensity } from '../../core/engine'
+import { mergeOptions, shouldAnimate, applyIntensity, sanitizeColor, validateNumber } from '../../core/engine'
 import { injectBaseStyles, generateCSSVars } from '../../core/styles'
 import clsx from 'clsx'
 
@@ -19,22 +19,26 @@ const defaultOptions: Partial<SparkGlowOptions> = {
 export function glow(options?: SparkGlowOptions): SparkResult {
     const opts = mergeOptions(options, defaultOptions) as Required<SparkGlowOptions>
 
+    // Sanitize inputs for security
+    const safeColor = sanitizeColor(opts.color, '#00ffa3')
+    const safeSpread = validateNumber(opts.spread, 1, 100, 20)
+
     injectBaseStyles()
 
     if (!shouldAnimate(opts)) {
         return { className: 'sparkfx-effect sparkfx-reduced-motion' }
     }
 
-    const spread = applyIntensity(opts.spread, opts.intensity)
+    const spread = applyIntensity(safeSpread, opts.intensity)
     const cssVars = generateCSSVars({
         duration: opts.duration,
         easing: opts.easing,
     })
 
     const glowShadow = `
-    0 0 ${spread / 2}px ${opts.color},
-    0 0 ${spread}px ${opts.color},
-    0 0 ${spread * 1.5}px ${opts.color}
+    0 0 ${spread / 2}px ${safeColor},
+    0 0 ${spread}px ${safeColor},
+    0 0 ${spread * 1.5}px ${safeColor}
   `
 
     return {

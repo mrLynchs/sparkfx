@@ -98,6 +98,70 @@ export function clamp(value: number, min: number, max: number): number {
 }
 
 /**
+ * Validate and sanitize a color input
+ * Prevents XSS through color injection
+ */
+export function sanitizeColor(color: string | undefined, fallback: string = '#ffffff'): string {
+    if (!color || typeof color !== 'string') return fallback
+
+    // Remove any non-color characters (XSS prevention)
+    const cleaned = color.replace(/[^a-zA-Z0-9#(),.\s%]/g, '')
+
+    // Validate hex color
+    if (/^#[0-9A-Fa-f]{3,8}$/.test(cleaned)) return cleaned
+
+    // Validate rgb/rgba
+    if (/^rgba?\([^)]+\)$/.test(cleaned)) return cleaned
+
+    // Validate named colors (common ones)
+    const namedColors = ['red', 'blue', 'green', 'yellow', 'white', 'black', 'orange', 'purple', 'pink', 'cyan', 'magenta', 'currentColor', 'transparent']
+    if (namedColors.includes(cleaned.toLowerCase())) return cleaned
+
+    return fallback
+}
+
+/**
+ * Validate numeric input with bounds
+ */
+export function validateNumber(value: number | undefined, min: number, max: number, fallback: number): number {
+    if (value === undefined || typeof value !== 'number' || isNaN(value)) return fallback
+    return clamp(value, min, max)
+}
+
+/**
+ * Validate duration (prevent extremely long or negative durations)
+ */
+export function validateDuration(duration: number | undefined): number {
+    return validateNumber(duration, 0, 30000, 300) // Max 30 seconds
+}
+
+/**
+ * Validate intensity (prevent extreme values)
+ */
+export function validateIntensity(intensity: number | undefined): number {
+    return validateNumber(intensity, 0.1, 5, 1)
+}
+
+/**
+ * Safe element query - prevents errors on SSR
+ */
+export function safeQuerySelector(selector: string): Element | null {
+    if (typeof document === 'undefined') return null
+    try {
+        return document.querySelector(selector)
+    } catch {
+        return null
+    }
+}
+
+/**
+ * Check if running in browser environment
+ */
+export function isBrowser(): boolean {
+    return typeof window !== 'undefined' && typeof document !== 'undefined'
+}
+
+/**
  * Linear interpolation
  */
 export function lerp(start: number, end: number, t: number): number {
