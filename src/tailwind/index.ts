@@ -12,8 +12,6 @@
  * <button class="spark-bounce hover:spark-glow">Click me</button>
  */
 
-import plugin from 'tailwindcss/plugin'
-
 const sparkEffects = {
     // Basic effects
     bounce: {
@@ -204,7 +202,13 @@ const sparkKeyframes = {
     },
 }
 
-export const sparkfxPlugin = plugin(function ({ addUtilities, addBase }) {
+/**
+ * Tailwind CSS Plugin for sparkfx
+ * Use with: plugins: [require('sparkfx/tailwind')]
+ */
+export function sparkfxPlugin(api: { addUtilities: Function; addBase: Function }) {
+    const { addUtilities, addBase } = api
+
     // Add keyframes
     addBase({
         '@keyframes spark-pulse': sparkKeyframes['spark-pulse'],
@@ -218,11 +222,14 @@ export const sparkfxPlugin = plugin(function ({ addUtilities, addBase }) {
     })
 
     // Add utilities
-    const utilities: Record<string, any> = {}
+    const utilities: Record<string, unknown> = {}
     for (const [name, styles] of Object.entries(sparkEffects)) {
         utilities[`.spark-${name}`] = styles
     }
     addUtilities(utilities)
-})
+}
 
+// CommonJS compatibility
+module.exports = sparkfxPlugin
+module.exports.sparkfxPlugin = sparkfxPlugin
 export default sparkfxPlugin

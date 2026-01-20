@@ -1,10 +1,11 @@
 /**
  * sparkfx - Premium micro-interactions
  * Core type definitions
+ * @version 1.2.0
  */
 
 /** Supported trigger events */
-export type SparkTrigger = 'hover' | 'click' | 'focus' | 'appear' | 'always' | 'move'
+export type SparkTrigger = 'hover' | 'click' | 'focus' | 'appear' | 'always' | 'move' | 'scroll' | 'mouse' | 'auto'
 
 /** Easing functions */
 export type SparkEasing =
@@ -16,6 +17,7 @@ export type SparkEasing =
     | 'spring'
     | 'bounce'
     | 'elastic'
+    | string // Custom easing (cubic-bezier, etc.)
 
 /** Direction for directional effects */
 export type SparkDirection = 'up' | 'down' | 'left' | 'right'
@@ -35,6 +37,7 @@ export interface SparkBaseOptions {
     /** Whether to respect prefers-reduced-motion (default: true) */
     reduceMotion?: boolean
 }
+
 
 /** Bounce effect options */
 export interface SparkBounceOptions extends SparkBaseOptions {
@@ -147,19 +150,23 @@ export interface SparkTypewriterOptions extends SparkBaseOptions {
 /** Result of applying a spark effect */
 export interface SparkResult {
     /** Class name to apply */
-    className?: string
+    className: string
     /** Style object for inline styles */
     style?: Record<string, string | number>
     /** Event handlers */
-    onMouseEnter?: (e: any) => void
-    onMouseLeave?: (e: any) => void
-    onMouseMove?: (e: any) => void
-    onClick?: (e: any) => void
-    onFocus?: (e: any) => void
-    onBlur?: (e: any) => void
+    onMouseEnter?: (e: MouseEvent) => void
+    onMouseLeave?: (e: MouseEvent) => void
+    onMouseMove?: (e: MouseEvent) => void
+    onClick?: (e: MouseEvent) => void
+    onFocus?: (e: FocusEvent) => void
+    onBlur?: (e: FocusEvent) => void
     /** Cleanup function */
     destroy?: () => void
+    cleanup?: (element?: HTMLElement) => void
 }
+
+/** Alias for SparkResult */
+export type SparkEffectResult = SparkResult
 
 /** Effect function type */
 export type SparkEffect<T extends SparkBaseOptions = SparkBaseOptions> = (

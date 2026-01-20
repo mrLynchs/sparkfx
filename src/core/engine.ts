@@ -76,6 +76,26 @@ export function createEffectResult(
 }
 
 /**
+ * Create a simple effect result from direct properties
+ * Used by new effects that manage their own styles
+ */
+export function createSimpleEffectResult(props: Partial<SparkResult> & { className: string }): SparkResult {
+    injectBaseStyles()
+    return {
+        className: props.className || '',
+        style: props.style,
+        onMouseEnter: props.onMouseEnter,
+        onMouseLeave: props.onMouseLeave,
+        onMouseMove: props.onMouseMove,
+        onClick: props.onClick,
+        onFocus: props.onFocus,
+        onBlur: props.onBlur,
+        destroy: props.destroy,
+        cleanup: props.cleanup,
+    }
+}
+
+/**
  * Apply transform with intensity
  */
 export function applyIntensity(value: number, intensity: number): number {
