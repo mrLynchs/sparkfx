@@ -1,148 +1,129 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mrLynchs/sparkfx/main/assets/logo.png" alt="sparkfx logo" width="120" />
+  <img src="https://raw.githubusercontent.com/mrLynchs/sparkfx/main/assets/logo.png" alt="sparkfx" width="100" />
 </p>
 
-<h1 align="center">✨ sparkfx</h1>
+<h1 align="center">sparkfx</h1>
 
 <p align="center">
-  <strong>45+ micro-interactions that make your UI feel alive</strong>
-</p>
-
-<p align="center">
-  <a href="https://www.npmjs.com/package/sparkfx"><img src="https://img.shields.io/npm/v/sparkfx?color=00ffa3&style=flat-square" alt="npm version" /></a>
-  <a href="https://www.npmjs.com/package/sparkfx"><img src="https://img.shields.io/npm/dm/sparkfx?color=00d4ff&style=flat-square" alt="downloads" /></a>
-  <img src="https://img.shields.io/badge/TypeScript-Ready-blue?style=flat-square" alt="typescript" />
-  <img src="https://img.shields.io/bundlephobia/minzip/sparkfx?style=flat-square&color=a855f7" alt="bundle size" />
-  <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="license" />
+  micro-interactions for modern web apps
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> •
-  <a href="#installation">Installation</a> •
-  <a href="#quick-start">Quick Start</a> •
-  <a href="#effects">Effects</a> •
-  <a href="#integrations">Integrations</a>
+  <a href="https://sparkfx.vercel.app"><img src="https://img.shields.io/badge/docs-sparkfx.vercel.app-00ffa3?style=flat-square" /></a>
+  <a href="https://www.npmjs.com/package/sparkfx"><img src="https://img.shields.io/npm/v/sparkfx?color=00ffa3&style=flat-square" /></a>
+  <a href="https://www.npmjs.com/package/sparkfx"><img src="https://img.shields.io/npm/dm/sparkfx?color=00d4ff&style=flat-square" /></a>
+  <img src="https://img.shields.io/bundlephobia/minzip/sparkfx?style=flat-square&color=a855f7" />
+  <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" />
 </p>
+
+<p align="center">
+  <a href="https://sparkfx.vercel.app">📖 Documentation</a> •
+  <a href="https://sparkfx.vercel.app/effects">✨ Effects</a> •
+  <a href="https://sparkfx.vercel.app/playground">🎮 Playground</a>
+</p>
+
+> ⚠️ **Bakım Durduruldu / Maintenance Paused**
+> 
+> Bu paket belirsiz bir süre için güncelleme almayacaktır. Mevcut özellikler çalışmaya devam edecektir.
+> 
+> This package will not receive updates for an indefinite period. Current features will continue to work.
 
 ---
 
-## Installation
+I got tired of copy-pasting the same CSS animations between projects. So I built sparkfx - a collection of 45+ effects that just work.
+
+## Install
 
 ```bash
 npm install sparkfx
 ```
 
-## Features
-
-| | |
-|---|---|
-| 🎯 **45+ Effects** | Motion, scroll, visual, text animations |
-| 🌊 **Motion** | parallax, float, flip3d, swing, orbit |
-| 📜 **Scroll** | reveal, counter with IntersectionObserver |
-| 🎨 **Visual** | aurora, matrix, rainbow, hologram, neon |
-| ⚡ **API** | combine, sequence, stagger |
-| 🎭 **Presets** | gaming, minimal, playful, corporate |
-| ♿ **A11y** | prefers-reduced-motion support |
-| 📦 **Frameworks** | React, Vue, Svelte, Next.js |
-
-## Quick Start
+## Usage
 
 ```js
 import { spark } from 'sparkfx'
 
-// Apply single effect
-element.classList.add(spark.bounce().className)
+// basic stuff
+spark.bounce()
+spark.glow({ color: '#8b5cf6' })
+spark.shake({ intensity: 0.8 })
 
-// Combine multiple effects
+// combine them
 import { combine } from 'sparkfx'
-const fx = combine([spark.glow(), spark.bounce()])
+combine([spark.glow(), spark.lift()])
 ```
 
-## Effects
+## What's in the box
 
-### Basic
+**Basic** - bounce, pulse, lift, scale, shake, fade, slide, rotate
+
+**Premium** - glow, ripple, magnetic, tilt, elastic, jelly, rubber, morph
+
+**Visual** - glitch, blur, neon, glass, shimmer, gradient, spotlight, hologram, aurora, matrix, rainbow
+
+**Motion** - parallax, float, flip3d, swing, orbit
+
+**Scroll** - reveal, counter
+
+**Celebration** - confetti, sparkle, firework, celebrate
+
+**Text** - typewriter, scramble, wave, highlight
+
+## v1.2.1 - New stuff
+
+### Event Bus
+
+Finally, animations can talk to each other:
+
 ```js
-spark.bounce()  spark.pulse()  spark.lift()
-spark.scale()   spark.shake()  spark.fade()
-spark.slide()   spark.rotate()
+import { eventBus, when } from 'sparkfx'
+
+// trigger one animation when another finishes
+when('#modal', 'complete').trigger('#backdrop', 'fadeOut')
+
+// listen to everything
+eventBus.on('animation:start', ({ effect }) => {
+  console.log(`${effect} started`)
+})
 ```
 
-### Motion (v1.2.0) 🆕
+### Testing
+
+First animation library with actual test support:
+
 ```js
-spark.parallax({ depth: 0.5, trigger: 'scroll' })
-spark.float({ distance: 10, rotate: true })
-spark.flip3d({ direction: 'horizontal' })
-spark.swing({ angle: 15, damping: true })
-spark.orbit({ radius: 50, tilt: true })
+import { createTestContext, sparkMatchers } from 'sparkfx/testing'
+
+expect.extend(sparkMatchers)
+
+test('animation timing', () => {
+  const ctx = createTestContext()
+  const anim = ctx.track(spark.fadeIn(el))
+  
+  ctx.advanceTime(150)
+  expect(anim).toHaveProgress(0.5)
+})
 ```
 
-### Scroll (v1.2.0) 🆕
-```js
-spark.reveal({ animation: 'fade-up', threshold: 0.2 })
-spark.counter({ from: 0, to: 1000, duration: 2000 })
-```
+## Framework support
 
-### Visual
-```js
-spark.aurora({ colors: ['#00ffa3', '#00d4ff'] })
-spark.matrix({ color: '#00ff00', speed: 5 })
-spark.rainbow({ type: 'text' })
-spark.neon()  spark.glass()  spark.glitch()
-```
-
-### Celebration
-```js
-spark.confetti()  spark.sparkle()
-spark.firework()  spark.celebrate()
-```
-
-### Text
-```js
-spark.typewriter({ speed: 50 })
-spark.scramble()  spark.wave()
-spark.highlight()
-```
-
-## API Utilities
+Works everywhere:
 
 ```js
-import { combine, sequence, stagger } from 'sparkfx'
+// react
+import { useSparkFx } from 'sparkfx/react'
 
-// Combine effects
-combine([spark.glow(), spark.bounce()])
+// vue  
+import { useSparkFx } from 'sparkfx/vue'
 
-// Sequence animations
-sequence(element, [
-  { effect: spark.fade(), delay: 0 },
-  { effect: spark.bounce(), delay: 200 }
-])
+// svelte
+import { sparkfx } from 'sparkfx/svelte'
 
-// Stagger elements
-stagger('.cards', spark.reveal(), { delay: 100 })
-```
-
-## Integrations
-
-| Framework | Import |
-|-----------|--------|
-| Tailwind CSS | `sparkfx/tailwind` |
-| Shadcn/ui | `sparkfx/shadcn` |
-| Headless UI | `sparkfx/headless` |
-| React | `sparkfx/react` |
-| Vue | `sparkfx/vue` |
-| Svelte | `sparkfx/svelte` |
-| Next.js | `sparkfx/next` |
-
-### Tailwind Plugin
-```js
-// tailwind.config.js
+// tailwind plugin
 plugins: [require('sparkfx/tailwind')]
 ```
-```html
-<button class="spark-bounce hover:spark-glow">Click</button>
-```
 
-## Configuration
+## Config
 
 ```js
 import { config } from 'sparkfx'
@@ -160,11 +141,11 @@ config({
 ```js
 import { presets } from 'sparkfx'
 
-presets.gaming.classes   // 'spark-neon spark-glitch spark-glow'
-presets.minimal.classes  // 'spark-lift spark-fade spark-scale'
-presets.playful.classes  // 'spark-bounce spark-jelly spark-elastic'
+presets.gaming   // neon + glitch vibes
+presets.minimal  // subtle, clean
+presets.playful  // bouncy, elastic
 ```
 
 ---
 
-<p align="center">MIT © <a href="https://github.com/mrLynchs">mrLynchs</a></p>
+MIT © [mrLynchs](https://github.com/mrLynchs)

@@ -1,5 +1,109 @@
 # Changelog
 
+## [1.2.3] - 2026-01-21
+
+### Fixed
+- Homepage URL updated to https://sparkfx.vercel.app
+
+---
+
+## [1.2.2] - 2026-01-21
+
+### Added
+- Official documentation website: https://sparkfx.vercel.app
+
+### Removed
+- Devtools Panel (will return in future version with improvements)
+
+---
+
+## [1.2.1] - 2026-01-21 ⚡ INNOVATION UPDATE
+
+### Added - Event Bus (Animation Communication)
+
+New pub/sub system for communication between animations:
+
+```typescript
+import { eventBus, when } from 'sparkfx'
+
+// Listen to animation events
+eventBus.on('animation:start', ({ element, effect }) => {
+  console.log(`${effect} started on`, element)
+})
+
+// Chain animations across elements
+when('#modal', 'complete').trigger('#overlay', 'fadeOut')
+when('.card', 'start').trigger('.sibling', 'dim')
+```
+
+**Event Types:**
+- `animation:start` / `animation:complete`
+- `animation:pause` / `animation:resume`
+- `animation:progress` / `animation:cancel`
+- `custom:*` for user-defined events
+
+### Added - Testing Kit (Jest/Vitest Utilities)
+
+First animation library with built-in testing support:
+
+```typescript
+import { createTestContext, sparkMatchers } from 'sparkfx/testing'
+
+expect.extend(sparkMatchers)
+
+describe('animations', () => {
+  const ctx = createTestContext()
+  afterEach(() => ctx.reset())
+
+  test('fadeIn completes in 300ms', () => {
+    const anim = ctx.track(spark.fadeIn(element))
+    
+    ctx.advanceTime(150)
+    expect(anim).toHaveProgress(0.5)
+    
+    ctx.advanceTime(150)
+    expect(anim).toBeComplete()
+  })
+})
+```
+
+**Features:**
+- Time mocking with `mockTime`
+- Custom Jest/Vitest matchers
+- Animation state inspection
+- Event history recording
+
+### Added - Devtools Panel (Browser Debugging)
+
+Floating debug panel for real-time animation inspection:
+
+```typescript
+import { devtools } from 'sparkfx'
+
+devtools.enable()  // or press Ctrl+Shift+S
+devtools.pause()   // Pause all animations
+devtools.slowMo(0.5)  // Half speed
+devtools.exportLog()  // Export debug log
+```
+
+**Panel Features:**
+- Live FPS counter
+- Active animation list with progress
+- Pause/Resume/Slow-Mo controls
+- Performance warnings
+- Draggable panel
+- Export animation log as JSON
+- URL param: `?sparkfx-debug`
+
+### Changed
+
+- Updated `postinstall` banner with gradient colors
+- Enhanced TypeScript types with strict mode
+- Modern coding patterns (private class fields, WeakMap)
+- Improved error handling with custom error classes
+
+---
+
 ## [1.2.0] - 2026-01-21 🚀 MEGA UPDATE
 
 ### Added - New Effects (13 new effects)

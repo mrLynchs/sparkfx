@@ -3,6 +3,7 @@ import { defineConfig } from 'tsup'
 export default defineConfig({
     entry: {
         index: 'src/index.ts',
+        testing: 'src/testing/index.ts',
         react: 'src/adapters/react.ts',
         vue: 'src/adapters/vue.ts',
         svelte: 'src/adapters/svelte.ts',
@@ -21,7 +22,8 @@ export default defineConfig({
     external: ['react', 'vue', 'svelte', 'tailwindcss', '@headlessui/react'],
     esbuildOptions(options) {
         options.banner = {
-            js: '/* sparkfx - Micro-interactions for modern web apps */',
+            js: '/* sparkfx v1.2.2 - Premium micro-interactions with Event Bus & Testing Kit */',
         }
     },
 })
+

@@ -1,8 +1,13 @@
 /**
- * sparkfx v1.2.0 - Micro-interactions for modern web applications
+ * SparkFX v1.2.2 - Micro-interactions for modern web applications
  * All effects are free and open source
  * 
- * @version 1.2.0
+ * Features:
+ * - 45+ Effects: Motion, scroll, visual, text animations
+ * - Event Bus: Animation communication system
+ * - Testing Kit: Jest/Vitest animation testing utilities
+ * 
+ * @version 1.2.2
  * @license MIT
  */
 
@@ -14,6 +19,23 @@ export { injectBaseStyles, prefersReducedMotion } from './core/styles'
 export { config, updateConfig, getConfig, setTheme, onThemeChange } from './core/config'
 export { presets, getPresetClasses, getPresetNames, type PresetName } from './core/presets'
 export * from './core/a11y'
+
+// ============================================================================
+// EVENT BUS
+// ============================================================================
+export {
+    eventBus,
+    SparkEventBus,
+    on,
+    once,
+    emit,
+    when,
+    type AnimationEventType,
+    type SparkEventType,
+    type SparkEventPayload,
+    type SparkEventHandler,
+    type SubscriptionOptions
+} from './core/event-bus'
 
 // ============================================================================
 // API EXPORTS
@@ -137,9 +159,6 @@ import { typewriter } from './effects/text/typewriter'
 import { scramble } from './effects/text/scramble'
 import { wave } from './effects/text/wave'
 import { highlight } from './effects/text/highlight'
-import { combine } from './api/combine'
-import { sequence } from './api/sequence'
-import { stagger } from './api/stagger'
 
 // ============================================================================
 // MAIN SPARK OBJECT
@@ -149,6 +168,7 @@ import { stagger } from './api/stagger'
  * Main spark object with all effects
  * 
  * @example
+ * ```typescript
  * import { spark } from 'sparkfx'
  * 
  * // Single effect
@@ -157,6 +177,7 @@ import { stagger } from './api/stagger'
  * // Combined effects
  * const fx = spark.combine([spark.glow(), spark.bounce()])
  * element.classList.add(...fx.className.split(' '))
+ * ```
  */
 export const spark = {
     // Basic Effects
